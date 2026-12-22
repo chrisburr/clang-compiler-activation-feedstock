@@ -126,7 +126,8 @@ _MESON_ARGS="-Dbuildtype=release"
 
 if [ "${CONDA_BUILD:-0}" = "1" ]; then
   _CMAKE_ARGS="${_CMAKE_ARGS} -DCMAKE_FIND_FRAMEWORK=LAST -DCMAKE_FIND_APPBUNDLE=LAST"
-  _CMAKE_ARGS="${_CMAKE_ARGS} -DCMAKE_INSTALL_PREFIX=${PREFIX} -DCMAKE_INSTALL_LIBDIR=lib"
+  # state dirs must be absolute: for a prefix under /opt, GNUInstallDirs maps relative ones to /etc/opt/<prefix> etc.
+  _CMAKE_ARGS="${_CMAKE_ARGS} -DCMAKE_INSTALL_PREFIX=${PREFIX} -DCMAKE_INSTALL_LIBDIR=lib -DCMAKE_INSTALL_SYSCONFDIR=${PREFIX}/etc -DCMAKE_INSTALL_LOCALSTATEDIR=${PREFIX}/var -DCMAKE_INSTALL_RUNSTATEDIR=${PREFIX}/var/run"
   _CMAKE_ARGS="${_CMAKE_ARGS} -DCMAKE_PROGRAM_PATH=${BUILD_PREFIX}/bin;${PREFIX}/bin"
   # native osx-arm64 runners have Homebrew in /opt/homebrew, which CMake searches by default
   _CMAKE_ARGS="${_CMAKE_ARGS} -DCMAKE_IGNORE_PREFIX_PATH=/opt/homebrew"
